@@ -1,8 +1,7 @@
 import { useLayoutEffect, useRef, useState, type FocusEvent } from 'react'
-import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'motion/react'
+import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
 import type { FeaturedProject as Project } from '../../data/projects'
 import { cn } from '../../lib/cn'
-import { scrollSpring } from '../../lib/motion'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ProjectSystem } from './systems'
 
@@ -34,11 +33,10 @@ export function FeaturedProject({ project, index }: Props) {
     if (top && !event.currentTarget.contains(top)) anchor.current?.scrollIntoView({ behavior: 'instant' })
   }
 
-  const progress = useSpring(scrollYProgress, scrollSpring)
   const side = flip ? -1 : 1
-  const nameX = useTransform(progress, [0, 1], [reduced ? '0%' : `${side * -18}%`, '0%'])
-  const shotY = useTransform(progress, [0, 1], [reduced ? 0 : 110, 0])
-  const shotTilt = useTransform(progress, [0, 1], [reduced ? 0 : side * 4, 0])
+  const nameX = useTransform(scrollYProgress, [0, 1], [reduced ? '0%' : `${side * -18}%`, '0%'])
+  const shotY = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : 110, 0])
+  const shotTilt = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : side * 4, 0])
 
   return (
     <>

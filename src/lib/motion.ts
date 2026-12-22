@@ -19,6 +19,3 @@ export const stagger = {
     transition: { staggerChildren: 0.08, delayChildren: 0.06 },
   },
 }
-
-/** Smooths scroll-linked values so stepped wheel input does not show as stepped motion. */
-export const scrollSpring = { stiffness: 140, damping: 32, mass: 0.35, restDelta: 0.0005 } as const

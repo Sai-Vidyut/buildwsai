@@ -1,9 +1,11 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
+import { useLenis } from 'lenis/react'
 import { navLinks, site } from '../../data/site'
 
 export function Nav() {
   const [open, setOpen] = useState(false)
+  const lenis = useLenis()
 
   useEffect(() => {
     if (!open) return
@@ -12,11 +14,13 @@ export function Nav() {
     }
     window.addEventListener('keydown', onKey)
     document.body.style.overflow = 'hidden'
+    lenis?.stop()
     return () => {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = ''
+      lenis?.start()
     }
-  }, [open])
+  }, [open, lenis])
 
   return (
     <header className="safe-top fixed inset-x-0 top-0 z-40 border-b border-[var(--color-line)] bg-white">

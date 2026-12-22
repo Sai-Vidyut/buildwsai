@@ -1,5 +1,7 @@
 /* Portfolio theme. Everything is scoped to .pf so Invoice Pack is unaffected. */
 html:has(.pf), html:has(.pf) body { background: #fff; }
+/* Lenis does the smoothing; native smooth scrolling on top of it would fight it. */
+html:has(.pf) { scroll-behavior: auto; }
 
 .pf {
   --color-paper: #ffffff;

@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { motion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
+import { motion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { capabilities } from '../../data/projects'
-import { scrollSpring } from '../../lib/motion'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 
 /** A row that travels exactly its own overflow while the section scrolls, so every item gets seen. */
@@ -36,8 +35,6 @@ export function Capabilities() {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.6', 'end 0.7'] })
 
-  const progress = useSpring(scrollYProgress, scrollSpring)
-
   return (
     <section ref={ref} id="capabilities" aria-labelledby="capabilities-heading" className="dark section-y">
       <div className="shell">
@@ -50,7 +47,7 @@ export function Capabilities() {
             {reduced ? (
               <p className="shell mt-2 text-xl">{group.items.join(', ')}</p>
             ) : (
-              <Row items={group.items} progress={progress} reverse={i % 2 === 1} />
+              <Row items={group.items} progress={scrollYProgress} reverse={i % 2 === 1} />
             )}
           </div>
         ))}

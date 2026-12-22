@@ -1,5 +1,7 @@
 import type { MouseEvent } from 'react'
 import { MotionConfig } from 'motion/react'
+import { ReactLenis } from 'lenis/react'
+import 'lenis/dist/lenis.css'
 import { Nav } from './components/layout/Nav'
 import { ScrollProgress } from './components/interactive/ScrollProgress'
 import { Hero } from './components/home/Hero'
@@ -24,6 +26,8 @@ function handleSkipToContent(event: MouseEvent<HTMLAnchorElement>) {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
+      {/* Portfolio only: Invoice Pack keeps native scrolling. Honors prefers-reduced-motion by default. */}
+      <ReactLenis root options={{ lerp: 0.1, anchors: true, allowNestedScroll: true, stopInertiaOnNavigate: true }} />
       <div className="pf">
         <a
           href="#main"
