@@ -22,7 +22,6 @@ export type FeaturedProject = {
     width: number
     height: number
   }
-  accent: string
 }
 
 export type LabProject = {
@@ -56,7 +55,6 @@ export const featuredProjects: FeaturedProject[] = [
       width: 996,
       height: 504,
     },
-    accent: '#ff6a3d',
   },
   {
     id: 'satquery',
@@ -80,7 +78,6 @@ export const featuredProjects: FeaturedProject[] = [
       width: 996,
       height: 504,
     },
-    accent: '#5bb6ff',
   },
   {
     id: 'invoice-pack',
@@ -101,7 +98,6 @@ export const featuredProjects: FeaturedProject[] = [
       width: 996,
       height: 504,
     },
-    accent: '#3ddc97',
   },
   {
     id: 'docna',
@@ -124,7 +120,6 @@ export const featuredProjects: FeaturedProject[] = [
       width: 996,
       height: 504,
     },
-    accent: '#b59bff',
   },
   {
     id: 'slyvr',
@@ -148,7 +143,6 @@ export const featuredProjects: FeaturedProject[] = [
       width: 1400,
       height: 900,
     },
-    accent: '#ffd23f',
   },
   {
     id: 'blueprint',
@@ -175,7 +169,6 @@ export const featuredProjects: FeaturedProject[] = [
       width: 996,
       height: 504,
     },
-    accent: '#c6f432',
   },
 ]
 

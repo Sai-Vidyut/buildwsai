@@ -6,9 +6,9 @@ export function Work() {
     <section id="work" aria-labelledby="work-heading">
       <div className="shell pb-10 pt-20">
         <h2 id="work-heading">Selected work</h2>
-        <nav aria-label="Featured projects" className="mt-6 flex flex-wrap">
+        <nav aria-label="Featured projects" className="mt-4 flex flex-wrap gap-x-6">
           {featuredProjects.map((project) => (
-            <a key={project.id} href={`#${project.id}`} className="swatch" style={{ background: project.accent }}>
+            <a key={project.id} href={`#${project.id}`} className="jump">
               {project.name}
             </a>
           ))}

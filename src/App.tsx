@@ -3,7 +3,6 @@ import { MotionConfig } from 'motion/react'
 import { ReactLenis } from 'lenis/react'
 import 'lenis/dist/lenis.css'
 import { Nav } from './components/layout/Nav'
-import { ScrollProgress } from './components/interactive/ScrollProgress'
 import { Hero } from './components/home/Hero'
 import { Manifesto } from './components/home/Manifesto'
 import { Work } from './components/home/Work'
@@ -36,7 +35,6 @@ export default function App() {
         >
           Skip to content
         </a>
-        <ScrollProgress />
         <Nav />
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero />

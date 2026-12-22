@@ -1,8 +1,7 @@
 import { useLayoutEffect, useRef, useState, type FocusEvent } from 'react'
-import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import type { FeaturedProject as Project } from '../../data/projects'
 import { cn } from '../../lib/cn'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ProjectSystem } from './systems'
 
 type Props = {
@@ -13,10 +12,8 @@ type Props = {
 export function FeaturedProject({ project, index }: Props) {
   const flip = index % 2 === 1
   const [mode, setMode] = useState<'system' | 'site'>('site')
-  const reduced = useReducedMotion()
-  // The anchor stays in normal flow, so it measures scroll and hash links correctly while the panel is sticky.
+  // The anchor stays in normal flow, so hash links land correctly while the panel is sticky.
   const anchor = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({ target: anchor, offset: ['start end', 'start start'] })
   const panel = useRef<HTMLElement>(null)
 
   useLayoutEffect(() => {
@@ -33,19 +30,14 @@ export function FeaturedProject({ project, index }: Props) {
     if (top && !event.currentTarget.contains(top)) anchor.current?.scrollIntoView({ behavior: 'instant' })
   }
 
-  const side = flip ? -1 : 1
-  const nameX = useTransform(scrollYProgress, [0, 1], [reduced ? '0%' : `${side * -18}%`, '0%'])
-  const shotY = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : 110, 0])
-  const shotTilt = useTransform(scrollYProgress, [0, 1], [reduced ? 0 : side * 4, 0])
-
   return (
     <>
     <div id={project.id} ref={anchor} className="anchor" />
-    <article ref={panel} onFocus={revealFocused} aria-labelledby={`${project.id}-title`} className="panel" style={{ background: project.accent }}>
+    <article ref={panel} onFocus={revealFocused} aria-labelledby={`${project.id}-title`} className={cn('panel', flip && 'is-alt')}>
       <div className="shell">
-        <motion.h3 id={`${project.id}-title`} className={cn('name', flip && 'text-right')} style={{ x: nameX }}>
+        <h3 id={`${project.id}-title`} className="name">
           {project.name}
-        </motion.h3>
+        </h3>
       <div className="mt-8 grid min-w-0 items-start gap-8 lg:grid-cols-2 lg:gap-16">
         <div className={cn(flip && 'lg:order-2')}>
           <p className="font-semibold">{project.category}. {project.role}.</p>
@@ -71,7 +63,7 @@ export function FeaturedProject({ project, index }: Props) {
           </div>
         </div>
 
-        <motion.div className={cn('min-w-0', flip && 'lg:order-1')} style={{ y: shotY, rotate: shotTilt }}>
+        <div className={cn('min-w-0', flip && 'lg:order-1')}>
           <div className="mb-3 flex gap-2" role="group" aria-label={`${project.name} preview`}>
             {(['site', 'system'] as const).map((item) => (
               <button key={item} type="button" className="seg" aria-pressed={mode === item} onClick={() => setMode(item)}>
@@ -108,7 +100,7 @@ export function FeaturedProject({ project, index }: Props) {
               </motion.div>
             </AnimatePresence>
           </div>
-        </motion.div>
+        </div>
       </div>
       </div>
     </article>

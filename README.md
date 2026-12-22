@@ -52,7 +52,7 @@ Portfolio content lives in `src/data/`. Invoice Pack stays under `src/invoice-pa
 
 ## Portfolio design
 
-Portfolio styles live in `src/portfolio.css`, scoped under `.pf` so Invoice Pack is unaffected. Project colors are the `accent` values in `src/data/projects.ts`. Motion: the three hero lines are buttons, project panels stack while scrolling on large screens, and capability rows travel with scroll. All of it is reduced under `prefers-reduced-motion`.
+Portfolio styles live in `src/portfolio.css`, scoped under `.pf` so Invoice Pack is unaffected. The palette is white, ink and one blue. Motion: the three hero lines are buttons and project panels stack while scrolling. Both are reduced under `prefers-reduced-motion`.
 
 ## Resume
 

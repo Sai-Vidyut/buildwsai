@@ -25,7 +25,7 @@ export function Experience() {
               </article>
             ))}
           </div>
-          <div className="self-start bg-[#c6f432] p-7">
+          <div className="card self-start">
             <h3 className="text-2xl">{education.degree}</h3>
             <p className="mt-2">{education.school}, {education.year}</p>
             <a href={site.resume} className="btn mt-5">Download resume</a>
