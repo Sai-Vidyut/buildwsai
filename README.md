@@ -49,6 +49,10 @@ Invoice Pack (₹499) is sold through Razorpay Checkout only. Payments are creat
 
 Portfolio content lives in `src/data/`. Invoice Pack stays under `src/invoice-pack/` and is routed separately via `Root.tsx`.
 
+## Portfolio design
+
+Portfolio styles live in `src/portfolio.css`, scoped under `.pf` so Invoice Pack is unaffected. Project colors are the `accent` values in `src/data/projects.ts`. Motion: the three hero lines are buttons, project panels stack while scrolling on large screens, and capability rows travel with scroll. All of it is reduced under `prefers-reduced-motion`.
+
 ## Resume
 
 PDF at `public/resume.pdf` for download.

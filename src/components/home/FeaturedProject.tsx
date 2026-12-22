@@ -1,9 +1,8 @@
-import { useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { useLayoutEffect, useRef, useState, type FocusEvent } from 'react'
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'motion/react'
 import type { FeaturedProject as Project } from '../../data/projects'
-import { Reveal } from '../ui/Reveal'
 import { cn } from '../../lib/cn'
-import { easeOut } from '../../lib/motion'
+import { scrollSpring } from '../../lib/motion'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { ProjectSystem } from './systems'
 
@@ -14,132 +13,107 @@ type Props = {
 
 export function FeaturedProject({ project, index }: Props) {
   const flip = index % 2 === 1
-  const reduced = useReducedMotion()
   const [mode, setMode] = useState<'system' | 'site'>('site')
+  const reduced = useReducedMotion()
+  // The anchor stays in normal flow, so it measures scroll and hash links correctly while the panel is sticky.
+  const anchor = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: anchor, offset: ['start end', 'start start'] })
+  const panel = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    const el = panel.current!
+    const observer = new ResizeObserver(() => el.style.setProperty('--panel-h', `${el.offsetHeight}px`))
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  // Shift+Tab can land in a panel that a later one is covering; bring it back into view.
+  function revealFocused(event: FocusEvent<HTMLElement>) {
+    const box = event.target.getBoundingClientRect()
+    const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)
+    if (top && !event.currentTarget.contains(top)) anchor.current?.scrollIntoView({ behavior: 'instant' })
+  }
+
+  const progress = useSpring(scrollYProgress, scrollSpring)
+  const side = flip ? -1 : 1
+  const nameX = useTransform(progress, [0, 1], [reduced ? '0%' : `${side * -18}%`, '0%'])
+  const shotY = useTransform(progress, [0, 1], [reduced ? 0 : 110, 0])
+  const shotTilt = useTransform(progress, [0, 1], [reduced ? 0 : side * 4, 0])
 
   return (
-    <article
-      id={project.id}
-      aria-labelledby={`${project.id}-title`}
-      className="border-t border-[var(--color-line)] py-14 md:py-20"
-    >
-      <div
-        className={cn(
-          'grid min-w-0 items-center gap-8 lg:gap-14',
-          flip ? 'lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]' : 'lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]',
-        )}
-      >
-        <Reveal
-          className={cn(flip ? 'lg:order-2' : 'lg:order-1')}
-          delay={0.05}
-        >
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="label text-[var(--color-signal)]">{project.number}</span>
-            <span className="label text-[var(--color-mute)]">{project.category}</span>
-          </div>
-          <h3
-            id={`${project.id}-title`}
-            className="display-section mt-4 text-[var(--color-ink)]"
-          >
-            {project.name}
-          </h3>
-          <p className="label mt-3 text-[var(--color-mute)]">{project.role}</p>
-          <p className="copy mt-6 max-w-xl">{project.summary}</p>
-          <p className="mt-5 max-w-xl border-l-2 border-[var(--color-signal)] pl-4 font-[family-name:var(--font-serif)] text-[1.02rem] italic leading-relaxed text-[var(--color-ink-soft)]">
-            {project.problem}
-          </p>
-
-          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Stack">
+    <>
+    <div id={project.id} ref={anchor} className="anchor" />
+    <article ref={panel} onFocus={revealFocused} aria-labelledby={`${project.id}-title`} className="panel" style={{ background: project.accent }}>
+      <div className="shell">
+        <motion.h3 id={`${project.id}-title`} className={cn('name', flip && 'text-right')} style={{ x: nameX }}>
+          {project.name}
+        </motion.h3>
+      <div className="mt-8 grid min-w-0 items-start gap-8 lg:grid-cols-2 lg:gap-16">
+        <div className={cn(flip && 'lg:order-2')}>
+          <p className="font-semibold">{project.category}. {project.role}.</p>
+          <p className="mt-5 text-xl font-semibold leading-snug">{project.problem}</p>
+          <p className="mt-4 max-w-xl leading-relaxed">{project.summary}</p>
+          <ul className="m-0 mt-5 flex list-none flex-wrap gap-2 p-0" aria-label="Stack">
             {project.stack.map((tech) => (
-              <li
-                key={tech}
-                className="label rounded-none border border-[var(--color-line)] px-2.5 py-1.5 text-[var(--color-mute)]"
-              >
-                {tech}
-              </li>
+              <li key={tech} className="tag">{tech}</li>
             ))}
           </ul>
-
-          {project.status ? (
-            <p className="label mt-5 text-[var(--color-mute)]">{project.status}</p>
-          ) : null}
-
-          <div className="mt-7 flex flex-wrap gap-5">
+          {project.status ? <p className="mt-4 text-sm font-medium">{project.status}</p> : null}
+          <div className="mt-6 flex flex-wrap gap-3">
             {project.links.map((link) => (
               <a
                 key={link.href + link.label}
                 href={link.href}
-                className="text-link"
-                {...(link.external
-                  ? { target: '_blank', rel: 'noreferrer' }
-                  : {})}
+                className="btn"
+                {...(link.external ? { target: '_blank', rel: 'noreferrer' } : {})}
               >
                 {link.label}
               </a>
             ))}
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal className={cn(flip ? 'lg:order-1' : 'lg:order-2')} delay={0.12}>
-          <div className="mb-3 flex gap-2">
-            {(['system', 'site'] as const).map((item) => (
-              <button
-                key={item}
-                type="button"
-                aria-pressed={mode === item}
-                disabled={item === 'site' && !project.image}
-                onClick={() => setMode(item)}
-                className={cn(
-                  'label min-h-11 px-3 transition-colors duration-200',
-                  mode === item
-                    ? 'bg-[var(--color-ink)] text-[var(--color-paper)]'
-                    : 'text-[var(--color-mute)] hover:text-[var(--color-ink)]',
-                )}
-              >
-                {item === 'system' ? 'System' : 'Site'}
+        <motion.div className={cn('min-w-0', flip && 'lg:order-1')} style={{ y: shotY, rotate: shotTilt }}>
+          <div className="mb-3 flex gap-2" role="group" aria-label={`${project.name} preview`}>
+            {(['site', 'system'] as const).map((item) => (
+              <button key={item} type="button" className="seg" aria-pressed={mode === item} onClick={() => setMode(item)}>
+                {item === 'site' ? 'Screenshot' : 'Try it'}
               </button>
             ))}
           </div>
-          <div className="project-media w-full min-w-0 shadow-[0_24px_60px_rgba(18,20,16,0.12)]">
-            <div
-              aria-hidden
-              className="absolute inset-x-0 top-0 z-10 h-1"
-              style={{ background: project.accent }}
-            />
+          <div className="media">
             <AnimatePresence mode="wait" initial={false}>
-              {mode === 'site' && project.image ? (
-                <motion.img
-                  key="site"
-                  src={project.image.src}
-                  srcSet={project.image.srcSet}
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                  alt={project.image.alt}
-                  width={project.image.width}
-                  height={project.image.height}
-                  loading="lazy"
-                  decoding="async"
-                  className="block h-auto w-full"
-                  initial={reduced ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={reduced ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.35, ease: easeOut }}
-                />
-              ) : (
-                <motion.div
-                  key="system"
-                  className="relative h-[26rem]"
-                  initial={reduced ? false : { opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={reduced ? undefined : { opacity: 0 }}
-                  transition={{ duration: 0.35, ease: easeOut }}
-                >
-                  <ProjectSystem id={project.id} />
-                </motion.div>
-              )}
+              <motion.div
+                key={mode}
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2 }}
+              >
+                {mode === 'site' && project.image ? (
+                  <img
+                    src={project.image.src}
+                    srcSet={project.image.srcSet}
+                    sizes="(max-width: 1024px) 100vw, 560px"
+                    alt={project.image.alt}
+                    width={project.image.width}
+                    height={project.image.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full"
+                  />
+                ) : (
+                  <div className="h-[26rem]">
+                    <ProjectSystem id={project.id} />
+                  </div>
+                )}
+              </motion.div>
             </AnimatePresence>
           </div>
-        </Reveal>
+        </motion.div>
+      </div>
       </div>
     </article>
+    </>
   )
 }

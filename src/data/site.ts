@@ -8,8 +8,8 @@ export const site = {
   github: 'https://github.com/Sai-Vidyut',
   linkedin: 'https://www.linkedin.com/in/sai-vidyut-chandramohan-584473406/',
   resume: '/resume.pdf',
-  availability: 'Open to internships · Summer 2026',
-  lastUpdated: 'November 2026',
+  availability: 'Open to internships',
+  lastUpdated: 'December 2026',
   tagline: 'I take ideas from a sketch to something you can click, break, and ship again.',
   philosophy: 'The model interprets. The code decides.',
 }

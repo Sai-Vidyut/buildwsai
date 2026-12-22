@@ -86,7 +86,7 @@ export function SatQuerySystem() {
     <Stage label="Evidence · on the map">
       <div className="grid flex-1 grid-cols-[1.1fr_0.9fr] gap-3">
         <svg viewBox="0 0 160 120" className="h-28 w-full" role="img" aria-label="Schematic evidence map">
-          <rect width="160" height="120" fill="#14160f" />
+          <rect width="160" height="120" fill="#0f0b2b" />
           {regions.map((item, i) => {
             const on = item.id === active
             const x = 18 + i * 46
@@ -97,7 +97,7 @@ export function SatQuerySystem() {
                   y={28 + (i % 2) * 16}
                   width="36"
                   height="48"
-                  fill={on ? '#e04500' : '#243044'}
+                  fill={on ? 'var(--color-signal)' : '#4a4480'}
                   opacity={on ? 0.95 : 0.7}
                 />
               </g>

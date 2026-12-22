@@ -1,4 +1,5 @@
 import type { MouseEvent } from 'react'
+import { MotionConfig } from 'motion/react'
 import { Nav } from './components/layout/Nav'
 import { ScrollProgress } from './components/interactive/ScrollProgress'
 import { Hero } from './components/home/Hero'
@@ -8,6 +9,7 @@ import { Capabilities } from './components/home/Capabilities'
 import { Experience } from './components/home/Experience'
 import { Lab } from './components/home/Lab'
 import { Contact } from './components/home/Contact'
+import './portfolio.css'
 
 function handleSkipToContent(event: MouseEvent<HTMLAnchorElement>) {
   event.preventDefault()
@@ -15,34 +17,33 @@ function handleSkipToContent(event: MouseEvent<HTMLAnchorElement>) {
   if (!main) return
   main.focus({ preventScroll: true })
   main.scrollIntoView({
-    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ? 'auto'
-      : 'smooth',
+    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
   })
 }
 
 export default function App() {
   return (
-    <>
-      <div className="grain" aria-hidden />
-      <a
-        href="#main"
-        onClick={handleSkipToContent}
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-[var(--color-ink)] focus:px-4 focus:py-2 focus:text-[var(--color-paper)] label"
-      >
-        Skip to content
-      </a>
-      <ScrollProgress />
-      <Nav />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <Hero />
-        <Manifesto />
-        <Work />
-        <Capabilities />
-        <Experience />
-        <Lab />
-        <Contact />
-      </main>
-    </>
+    <MotionConfig reducedMotion="user">
+      <div className="pf">
+        <a
+          href="#main"
+          onClick={handleSkipToContent}
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-[var(--color-ink)] focus:px-4 focus:py-2 focus:text-white"
+        >
+          Skip to content
+        </a>
+        <ScrollProgress />
+        <Nav />
+        <main id="main" tabIndex={-1} className="outline-none">
+          <Hero />
+          <Work />
+          <Manifesto />
+          <Capabilities />
+          <Experience />
+          <Lab />
+          <Contact />
+        </main>
+      </div>
+    </MotionConfig>
   )
 }

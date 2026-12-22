@@ -56,7 +56,7 @@ export const featuredProjects: FeaturedProject[] = [
       width: 996,
       height: 504,
     },
-    accent: '#ff4d00',
+    accent: '#ff6a3d',
   },
   {
     id: 'satquery',
@@ -80,7 +80,7 @@ export const featuredProjects: FeaturedProject[] = [
       width: 996,
       height: 504,
     },
-    accent: '#1d4e89',
+    accent: '#5bb6ff',
   },
   {
     id: 'invoice-pack',
@@ -101,7 +101,7 @@ export const featuredProjects: FeaturedProject[] = [
       width: 996,
       height: 504,
     },
-    accent: '#2d6a4f',
+    accent: '#3ddc97',
   },
   {
     id: 'docna',
@@ -124,7 +124,7 @@ export const featuredProjects: FeaturedProject[] = [
       width: 996,
       height: 504,
     },
-    accent: '#5b6cff',
+    accent: '#b59bff',
   },
   {
     id: 'slyvr',
@@ -148,7 +148,7 @@ export const featuredProjects: FeaturedProject[] = [
       width: 1400,
       height: 900,
     },
-    accent: '#c9b896',
+    accent: '#ffd23f',
   },
   {
     id: 'blueprint',
@@ -175,7 +175,7 @@ export const featuredProjects: FeaturedProject[] = [
       width: 996,
       height: 504,
     },
-    accent: '#3a9fbe',
+    accent: '#c6f432',
   },
 ]
 
@@ -233,7 +233,12 @@ export const capabilities = [
   },
 ]
 
-export const experience = [
+export const experience: { role: string; company: string; period?: string; bullets: string[] }[] = [
+  {
+    role: 'Product Analyst Intern',
+    company: 'Licious',
+    bullets: [],
+  },
   {
     role: 'Product & Backend Intern',
     company: 'Studojo Labs Private Limited',

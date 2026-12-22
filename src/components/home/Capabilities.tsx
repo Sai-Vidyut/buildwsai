@@ -1,45 +1,59 @@
+import { useLayoutEffect, useRef, useState } from 'react'
+import { motion, useScroll, useSpring, useTransform, type MotionValue } from 'motion/react'
 import { capabilities } from '../../data/projects'
-import { Reveal } from '../ui/Reveal'
+import { scrollSpring } from '../../lib/motion'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
+
+/** A row that travels exactly its own overflow while the section scrolls, so every item gets seen. */
+function Row({ items, progress, reverse }: { items: string[]; progress: MotionValue<number>; reverse: boolean }) {
+  const outer = useRef<HTMLDivElement>(null)
+  const inner = useRef<HTMLUListElement>(null)
+  const [overflow, setOverflow] = useState(0)
+
+  useLayoutEffect(() => {
+    const measure = () => setOverflow(Math.max(0, inner.current!.scrollWidth - outer.current!.clientWidth))
+    const observer = new ResizeObserver(measure)
+    observer.observe(outer.current!)
+    observer.observe(inner.current!)
+    return () => observer.disconnect()
+  }, [])
+
+  const x = useTransform(progress, (v) => -overflow * (reverse ? 1 - v : v))
+
+  return (
+    <div ref={outer} className="overflow-hidden">
+      <motion.ul ref={inner} className="reel" style={{ x }}>
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </motion.ul>
+    </div>
+  )
+}
 
 export function Capabilities() {
-  return (
-    <section
-      id="capabilities"
-      aria-labelledby="capabilities-heading"
-      className="section-y bg-[var(--color-void)] text-[var(--color-paper)]"
-    >
-      <div className="shell">
-        <Reveal>
-          <p className="label text-[var(--color-signal)]">Capabilities</p>
-          <h2
-            id="capabilities-heading"
-            className="display-section mt-4 max-w-3xl text-[var(--color-paper)]"
-          >
-            What I actually build with.
-          </h2>
-          <p className="mt-5 max-w-xl font-[family-name:var(--font-serif)] text-[1.1rem] leading-relaxed text-[var(--color-void-mute)]">
-            Practical stacks from shipped work — not percentage bars, not a logo
-            wall.
-          </p>
-        </Reveal>
+  const reduced = useReducedMotion()
+  const ref = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.6', 'end 0.7'] })
 
-        <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {capabilities.map((group, i) => (
-            <Reveal key={group.label} delay={0.06 * i}>
-              <h3 className="label text-[var(--color-signal)]">{group.label}</h3>
-              <ul className="mt-4 space-y-3 border-t border-[var(--color-void-line)] pt-4">
-                {group.items.map((item) => (
-                  <li
-                    key={item}
-                    className="font-[family-name:var(--font-serif)] text-[1.05rem] leading-snug text-[var(--color-paper)]"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          ))}
-        </div>
+  const progress = useSpring(scrollYProgress, scrollSpring)
+
+  return (
+    <section ref={ref} id="capabilities" aria-labelledby="capabilities-heading" className="dark section-y">
+      <div className="shell">
+        <h2 id="capabilities-heading">What I build with</h2>
+      </div>
+      <div className="mt-10">
+        {capabilities.map((group, i) => (
+          <div key={group.label} className="border-t border-[var(--color-void-line)] py-5">
+            <h3 className="shell text-lg text-[var(--color-signal)]">{group.label}</h3>
+            {reduced ? (
+              <p className="shell mt-2 text-xl">{group.items.join(', ')}</p>
+            ) : (
+              <Row items={group.items} progress={progress} reverse={i % 2 === 1} />
+            )}
+          </div>
+        ))}
       </div>
     </section>
   )

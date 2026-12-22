@@ -1,0 +1,82 @@
+/* Portfolio theme. Everything is scoped to .pf so Invoice Pack is unaffected. */
+html:has(.pf), html:has(.pf) body { background: #fff; }
+
+.pf {
+  --color-paper: #ffffff;
+  --color-paper-deep: #f3f2fb;
+  --color-ink: #171238;
+  --color-ink-soft: #3d3860;
+  --color-mute: #5f5b7d;
+  --color-line: rgba(23, 18, 56, 0.14);
+  --color-line-strong: rgba(23, 18, 56, 0.35);
+  --color-signal: #3b3fd8;
+  --color-void: #171238;
+  --color-void-mute: rgba(255, 255, 255, 0.72);
+  --color-void-line: rgba(255, 255, 255, 0.2);
+  --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --font-serif: 'Figtree', system-ui, sans-serif;
+  --font-mono: 'Figtree', system-ui, sans-serif;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+}
+.pf .label { font-size: 0.875rem; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.pf .display, .pf h1, .pf h2, .pf h3 { font-family: var(--font-display); font-stretch: normal; letter-spacing: -0.025em; }
+/* Layered so Tailwind margin utilities still win over this reset. */
+@layer base { .pf h1, .pf h2, .pf h3 { margin: 0; } }
+.pf h1, .pf h2, .pf h3 { line-height: 1.02; font-weight: 800; text-wrap: balance; }
+.pf h2 { font-size: clamp(2.25rem, 6vw, 4.25rem); }
+.pf .lead { font-size: 1.15rem; line-height: 1.6; max-width: 34rem; color: var(--color-ink-soft); }
+
+.pf .btn, .pf .btn-alt {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  padding: 0 1.4rem; border-radius: 3px; border: 2px solid var(--color-ink);
+  font: 600 1rem var(--font-serif); text-decoration: none; cursor: pointer;
+  transition: transform 0.15s, background-color 0.15s;
+}
+.pf .btn { background: var(--color-ink); color: #fff; }
+.pf .btn:hover { background: var(--color-signal); border-color: var(--color-signal); }
+.pf .btn-alt { background: #fff; color: var(--color-ink); }
+.pf .btn-alt:hover { background: #c6f432; }
+.pf .btn:active, .pf .btn-alt:active { transform: scale(0.97); }
+
+/* Nav */
+.pf .nav-link { display: inline-flex; min-height: 44px; align-items: center; padding: 0 0.85rem; font-weight: 600; font-size: 0.95rem; text-decoration: none; }
+.pf .nav-link:hover { background: #c6f432; }
+
+/* Hero: each line does what it says */
+.pf .hero { position: relative; overflow: hidden; }
+.pf .wipe { position: absolute; border-radius: 50%; will-change: transform; }
+.pf .mega { font-size: clamp(2.7rem, 11.5vw, min(10rem, 16vh)); line-height: 0.92; letter-spacing: -0.045em; }
+.pf .line { display: block; overflow: hidden; padding-bottom: 0.18em; margin-bottom: -0.18em; }
+.pf .line.is-open { overflow: visible; position: relative; z-index: 2; }
+.pf .line:last-child { position: relative; z-index: 3; }
+.pf .verb { all: unset; box-sizing: border-box; cursor: pointer; white-space: nowrap; transition: color 0.15s; }
+.pf .verb:hover { color: var(--color-signal); }
+.pf .verb:focus-visible { outline: 4px solid var(--color-signal); outline-offset: 4px; }
+.pf .peek { display: block; width: 100%; max-width: 340px; overflow: hidden; border: 3px solid var(--color-ink); background: var(--color-ink); color: #fff; text-decoration: none; }
+.pf .peek img { display: block; width: 100%; aspect-ratio: 996 / 504; object-fit: cover; object-position: top; }
+.pf .peek span { display: block; position: relative; padding: 0.6rem 0.8rem; background: var(--color-ink); font: 700 1.1rem var(--font-display); }
+
+/* Work: full-bleed panels that slide over each other */
+.pf .anchor { scroll-margin-top: 4rem; }
+.pf .panel { overflow: hidden; padding-block: clamp(2.5rem, 6vh, 4.5rem); border-top: 3px solid var(--color-ink); }
+.pf .name { font-size: clamp(2.6rem, min(10vw, 15vh), 8.5rem); line-height: 0.9; letter-spacing: -0.045em; white-space: nowrap; will-change: transform; }
+/* A panel taller than the screen scrolls through completely before it sticks, so nothing gets covered. */
+.pf .panel { position: sticky; top: min(4rem, calc(100svh - var(--panel-h, 100svh))); min-height: calc(100svh - 4rem); }
+.pf .swatch { display: inline-flex; min-height: 48px; align-items: center; padding: 0 1.25rem; font: 700 1.05rem var(--font-display); text-decoration: none; transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.pf .swatch:hover, .pf .swatch:focus-visible { transform: translateY(-6px); }
+.pf .tag { padding: 0.2rem 0.6rem; border: 1.5px solid var(--color-ink); font-size: 0.875rem; font-weight: 600; }
+.pf .media { --color-signal: #c6f432; overflow: hidden; background: var(--color-void); border: 3px solid var(--color-ink); }
+.pf .seg { min-height: 44px; padding: 0 1.1rem; border-radius: 3px; border: 2px solid var(--color-ink); background: transparent; font: 600 0.95rem var(--font-serif); color: var(--color-ink); cursor: pointer; }
+.pf .seg[aria-pressed='true'] { background: var(--color-ink); color: #fff; }
+
+.pf .reel { display: flex; width: max-content; margin: 0.25rem 0 0; padding: 0 clamp(1.25rem, 4.5vw, 3.5rem); gap: 3.5rem; list-style: none; white-space: nowrap; font: 800 clamp(2.2rem, 6vw, 5rem) / 1.15 var(--font-display); letter-spacing: -0.035em; }
+
+/* Ruled columns instead of boxed cards */
+.pf .card { border-top: 6px solid var(--color-ink); padding-top: 1.25rem; transition: border-color 0.2s; }
+.pf .card:hover { border-color: var(--color-signal); }
+.pf .dark { background: var(--color-ink); color: #fff; --color-signal: #c6f432; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pf .btn:active, .pf .btn-alt:active { transform: none; }
+}
